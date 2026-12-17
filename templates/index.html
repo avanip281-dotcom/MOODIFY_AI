@@ -1,0 +1,94 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Moodify AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="shell">
+
+    <nav>
+        <div class="brand">
+            <span class="note">♫</span> MOODIFY <i>AI</i>
+        </div>
+        <span class="status">
+            <b class="dot"></b> MUSIC ANALYSIS
+        </span>
+    </nav>
+
+    <section class="hero">
+        <div class="eyebrow">YOUR MUSIC, UNDERSTOOD</div>
+        <h1>Feel the <span>music.</span></h1>
+        <p>Upload a song and discover its mood and music genre.</p>
+    </section>
+
+    <section class="panel">
+
+        <div class="panel-head">
+            <div>
+                <div class="step">01 / AUDIO INPUT</div>
+                <h2>Choose your track</h2>
+            </div>
+            <div class="equalizer">
+                <span></span><span></span><span></span>
+                <span></span><span></span>
+            </div>
+        </div>
+
+        <form id="form">
+
+            <label class="drop" for="audio">
+                <span class="upload-icon">↑</span>
+                <strong id="file-title">Drop your audio here</strong>
+                <small id="file-sub">or browse files · MP3, WAV, FLAC, M4A</small>
+                <input id="audio" name="audio" type="file"
+                       accept=".mp3,.wav,.ogg,.flac,.m4a">
+            </label>
+
+            <div class="or">
+                <span></span> OR USE AN ONLINE AUDIO LINK <span></span>
+            </div>
+
+            <input class="url" name="audio_url" type="url"
+                   placeholder="Paste a direct audio file URL (HTTPS)">
+
+            <button id="analyze" type="submit">
+                ANALYZE MY MUSIC <span>↗</span>
+            </button>
+
+        </form>
+
+        <div class="message" id="message"></div>
+
+        <div class="result" id="result" hidden>
+            <div class="step">02 / YOUR RESULTS</div>
+
+            <h3>Predicted Mood</h3>
+            <div class="mood" id="mood">—</div>
+
+            <h3>Predicted Music Genre</h3>
+            <p id="category-result">—</p>
+
+            <div class="scores">
+                <p><strong>Valence:</strong> <span id="valence">—</span></p>
+                <p><strong>Arousal:</strong> <span id="arousal">—</span></p>
+            </div>
+
+            <p id="detail">Your song has been analyzed.</p>
+        </div>
+
+    </section>
+
+    <footer>
+        <span>MOODIFY AI</span>
+        <span>Machine Learning Project</span>
+    </footer>
+
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

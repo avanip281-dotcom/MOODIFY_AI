@@ -1,0 +1,13 @@
+
+venv/
+__pycache__/
+*.pyc
+
+data/uploads/
+data/*.csv
+
+demo_songs/*
+!demo_songs/PUT_YOUR_MP3_FILES_HERE.txt
+
+/demo_songs.mp3
+.env
